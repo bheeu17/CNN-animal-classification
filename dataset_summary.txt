@@ -1,0 +1,150 @@
+======================================================================
+  ANIMAL DATASET INSPECTION REPORT
+======================================================================
+
+Source ZIP : C:\Users\parmeshwar\Downloads\Popular Animals.zip
+Dataset Root inside ZIP: Popular Animals/
+
+----------------------------------------------------------------------
+SECTION 1 - DIRECTORY STRUCTURE
+----------------------------------------------------------------------
+Popular Animals/
+    Popular Animals/annotations/
+    Popular Animals/datasplit/
+    Popular Animals/images/
+
+----------------------------------------------------------------------
+SECTION 2 - FILE COUNTS
+----------------------------------------------------------------------
+  Total entries in ZIP (excl. dirs)   : 1202
+  Image files                          : 600
+  Annotation files (XML)               : 600
+  Other files                          : 2
+
+  Other files breakdown:
+    Popular Animals/datasplit/test.txt
+    Popular Animals/datasplit/train.txt
+
+  Files per sub-folder:
+    annotations          : 600
+    datasplit            : 2
+    images               : 600
+
+  Image file extensions:
+    .jpg       : 600
+
+----------------------------------------------------------------------
+SECTION 3 - ANNOTATION ANALYSIS (XML / Pascal VOC format)
+----------------------------------------------------------------------
+
+  Annotations parsed successfully   : 600
+  Parse errors                      : 0
+  Total object instances (all XMLs) : 1055
+  Images with more than 1 object    : 280
+  Truncated objects                 : 0
+  Difficult objects                 : 0
+
+----------------------------------------------------------------------
+SECTION 4 - CLASS LABELS DETECTED
+----------------------------------------------------------------------
+
+  Unique class labels found : 6
+
+  Label                              Count
+  ------------------------------  --------
+  Człowiek                             307
+  Krowa                                196
+  Owca                                 166
+  Pies                                 141
+  Koń                                  134
+  Kot                                  111
+
+----------------------------------------------------------------------
+SECTION 5 - IMAGE-TO-LABEL ASSIGNMENT
+----------------------------------------------------------------------
+
+  Images with matching XML annotation : 600
+  Images WITHOUT annotation           : 0
+  XMLs WITHOUT a matching image       : 0
+
+  For images WITH annotation:
+    Single-class label (1 object)     : 320
+    Multi-class label  (>1 objects)   : 280
+    No label in annotation            : 0
+
+  Images with multiple class labels (first 15 shown):
+    012dd761-000523  ->  ['Koń', 'Człowiek']
+    0807d5f9-001750  ->  ['Owca', 'Owca', 'Owca']
+    098d0696-003290  ->  ['Koń', 'Koń', 'Człowiek', 'Człowiek']
+    0a9cfa29-004708  ->  ['Kot', 'Kot']
+    0b3fdbcc-000359  ->  ['Pies', 'Człowiek']
+    0d505745-004789  ->  ['Koń', 'Człowiek']
+    0e73d86b-003129  ->  ['Człowiek', 'Człowiek', 'Człowiek']
+    0fdc381c-007109  ->  ['Koń', 'Człowiek']
+    10645ba8-e5c85878-00015  ->  ['Owca', 'Owca', 'Owca']
+    106fb509-004585  ->  ['Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa', 'Krowa']
+    119c13e3-007075  ->  ['Krowa', 'Krowa']
+    12b57e49-003869  ->  ['Pies', 'Pies', 'Człowiek', 'Człowiek', 'Człowiek']
+    1393b129-006611  ->  ['Koń', 'Człowiek']
+    13abb5b1-000021  ->  ['Człowiek', 'Człowiek', 'Człowiek', 'Pies']
+    13feb7cd-002213  ->  ['Koń', 'Człowiek']
+
+----------------------------------------------------------------------
+SECTION 6 - IMAGE DIMENSION STATISTICS (from XML <size> fields)
+----------------------------------------------------------------------
+  Width  - min: 476, max: 1000, avg: 784
+  Height - min: 494, max: 1000, avg: 644
+
+  Most common resolutions (top 5):
+    800 x 600 : 213 images
+    900 x 600 : 71 images
+    600 x 800 : 37 images
+    903 x 600 : 32 images
+    600 x 900 : 21 images
+
+----------------------------------------------------------------------
+SECTION 7 - DATA SPLIT FILES
+----------------------------------------------------------------------
+
+  Popular Animals/datasplit/test.txt
+    Entries: 150
+    First 5: ['054c4710-005169', '0effa01b-005445', '20cf5f25-002677', '2a35856a-004654', '3d44cfe9-004185']
+
+  Popular Animals/datasplit/train.txt
+    Entries: 450
+    First 5: ['00d6601f-000122', '041105ba-004212', '07b95f6d-005078', '09c904a7-004016', '0a9cfa29-004708']
+
+======================================================================
+SUMMARY
+======================================================================
+  Dataset format          : Pascal VOC (XML annotations)
+  Total images            : 600
+  Total XML annotations   : 600
+  Matched image+XML pairs : 600
+  Unique class labels     : 6
+  All classes             : ['Człowiek', 'Kot', 'Koń', 'Krowa', 'Owca', 'Pies']
+  Label source            : XML <object><name> tags (NOT folder names)
+  Folder-based labeling   : NOT applicable.
+                            Images are in a flat 'images/' folder.
+                            The <folder> tag in XML always = 'images'.
+
+  CONCLUSION: Every image can be assigned class label(s) via its
+  corresponding XML annotation file. The <name> element inside each
+  <object> block carries the class label. Images with >1 <object>
+  have multiple labels (multi-instance). No per-class sub-folder
+  structure exists; the XML annotation is the sole label source.
+======================================================================
+
+
+=================================================================
+PHASE-1 LABEL ASSIGNMENT (train.py run)
+=================================================================
+Label rule: largest bounding-box area → image-level label
+Total labelled images : 600
+  person     : 110
+  horse      : 108
+  cat        : 100
+  sheep      : 97
+  cow        : 93
+  dog        : 92
+SEED = 42
